@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedVault | Pharmacy Inventory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">+</div>
+                <div>
+                    <h1>MedVault</h1>
+                    <p>Pharmacy Inventory</p>
+                </div>
+            </div>
+            <nav>
+                <button class="nav-item active" type="button">Inventory</button>
+            </nav>
+            <div class="sidebar-note">
+                Low-stock items and medicines expiring within 30 days are highlighted in red.
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <h2>Medicine Inventory</h2>
+                    <p class="muted">Track stock, expiry, and replenishment in one place.</p>
+                </div>
+                <button id="addBtn" class="btn primary" type="button">Add Medicine</button>
+            </header>
+
+            <section class="cards" id="summaryCards">
+                <article class="card">
+                    <span class="card-label">Medicines</span>
+                    <strong id="cardTotal">0</strong>
+                </article>
+                <article class="card">
+                    <span class="card-label">Total Units</span>
+                    <strong id="cardUnits">0</strong>
+                </article>
+                <article class="card">
+                    <span class="card-label">Stock Value</span>
+                    <strong id="cardValue">₹0.00</strong>
+                </article>
+                <article class="card alert-card">
+                    <span class="card-label">Low Stock</span>
+                    <strong id="cardLowStock">0</strong>
+                </article>
+                <article class="card alert-card">
+                    <span class="card-label">Expiring in 30 Days</span>
+                    <strong id="cardExpiring">0</strong>
+                </article>
+            </section>
+
+            <section class="toolbar">
+                <input id="searchInput" type="search" placeholder="Search by name, manufacturer, category, or batch...">
+                <select id="filterSelect">
+                    <option value="all">All medicines</option>
+                    <option value="low">Low stock only</option>
+                    <option value="expiry">Expiring in 30 days</option>
+                    <option value="alerts">All alerts</option>
+                </select>
+            </section>
+
+            <section class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Category</th>
+                            <th>Batch</th>
+                            <th>Qty</th>
+                            <th>Unit Price</th>
+                            <th>Expiry</th>
+                            <th>Alerts</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="medicineTableBody">
+                    </tbody>
+                </table>
+                <p id="emptyState" class="empty hidden">No medicines match your search.</p>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <h3 id="modalTitle">Add Medicine</h3>
+            <form id="medicineForm">
+                <input type="hidden" id="medicineId">
+                <div class="grid">
+                    <label>Name
+                        <input id="name" required maxlength="120">
+                    </label>
+                    <label>Manufacturer
+                        <input id="manufacturer" required maxlength="120">
+                    </label>
+                    <label>Category
+                        <input id="category" required maxlength="80" placeholder="Antibiotic, Analgesic...">
+                    </label>
+                    <label>Batch Number
+                        <input id="batchNumber" required maxlength="40">
+                    </label>
+                    <label>Quantity
+                        <input id="quantity" type="number" min="0" required>
+                    </label>
+                    <label>Unit Price (₹)
+                        <input id="unitPrice" type="number" min="0" step="0.01" required>
+                    </label>
+                    <label>Expiry Date
+                        <input id="expiryDate" type="date" required>
+                    </label>
+                    <label>Reorder Level
+                        <input id="reorderLevel" type="number" min="0" required>
+                    </label>
+                </div>
+                <p id="formError" class="form-error hidden"></p>
+                <div class="modal-actions">
+                    <button type="button" class="btn ghost" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn primary" id="saveBtn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="js/app.js"></script>
+</body>
+</html>
